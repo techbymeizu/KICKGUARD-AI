@@ -1,0 +1,5 @@
+- EN ISO 11681-1 – Safety requirements and testing for chainsaws.
+- EN ISO 12100 – Machinery safety and risk assessment.
+- EN ISO 13849-1 – Safety-related parts of control systems.
+- EU Machinery Regulation 2023/1230 – European machinery safety legislation
+- 
