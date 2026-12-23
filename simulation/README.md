@@ -220,3 +220,43 @@ python machine-learning/class_overlap_experiment.py --seeds 11,42,73 --overlap-l
 Results are synthetic-only and describe only this chosen overlap construction,
 seed set, and model configuration. They do not establish real-world sensor
 robustness, chainsaw behaviour, kickback detection, or safety performance.
+
+
+## Experiment 005 — Class-wise error analysis
+
+After completing Experiment 004, run the class-wise analysis from the repository root:
+
+```bash
+python machine-learning/classwise_error_analysis.py
+```
+
+Experiment 005 consumes the completed
+`machine-learning/models/class_overlap_metrics.json` output from Experiment
+004. It does not retrain models, regenerate datasets, or modify model files.
+
+For each overlap level and preprocessing variant, it aggregates the
+independent and holdout confusion matrices across seeds. It reports per-class:
+
+- Precision, recall, and F1.
+- One-vs-rest false-positive and false-negative rates.
+- True positives, false positives, false negatives, true negatives, and support.
+- Mean and population standard deviation across seeds.
+- Pooled confusion matrices, row-normalised confusion matrices, and the most
+  common actual-to-predicted class confusions.
+
+The default input and output are:
+
+- Input: `machine-learning/models/class_overlap_metrics.json`
+- Output: `machine-learning/models/classwise_error_metrics.json`
+
+You can specify alternate paths:
+
+```bash
+python machine-learning/classwise_error_analysis.py --input path/to/class_overlap_metrics.json --output path/to/classwise_error_metrics.json
+```
+
+This is a post-processing analysis of Experiment 004's synthetic results.
+False-positive and false-negative rates are calculated one-vs-rest from the
+synthetic confusion matrices; they are not real-world event rates or safety
+metrics. All findings remain limited to the configured abstract generator,
+overlap mechanism, model variants, and seeds.
