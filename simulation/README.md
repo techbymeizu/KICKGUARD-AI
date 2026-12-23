@@ -379,3 +379,8 @@ scores are possible. All results remain limited to the abstract synthetic
 generator and software variation settings. They do not establish physical
 feature relevance, real sensor robustness, chainsaw behaviour, kickback
 detection, or safety performance.
+
+Experiment 008 results and interpretation are documented in
+[`docs/experiments/008-synthetic-feature-level-investigation.md`](../docs/experiments/008-synthetic-feature-level-investigation.md).
+The recorded run used one permutation repeat, so feature rankings should be
+treated as preliminary rather than stable estimates.
