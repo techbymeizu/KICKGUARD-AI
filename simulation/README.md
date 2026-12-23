@@ -303,3 +303,36 @@ generated synthetic data. The severity values and transformations are
 arbitrary software controls, not physical sensor units, calibration
 procedures, measured machinery behaviour, or kickback simulations. Results
 do not establish real-world robustness, detection capability, or safety.
+
+
+## Experiment 007 — Class-wise dataset-diversity analysis
+
+After completing Experiment 006, run:
+
+```bash
+python machine-learning/classwise_diversity_analysis.py
+```
+
+Experiment 007 reads
+`machine-learning/models/dataset_diversity_metrics.json` from Experiment 006.
+It does not retrain models, regenerate datasets, or modify model files.
+
+For every training-diversity/evaluation-variation pair, it aggregates results
+across seeds and reports per-class precision, recall, F1, one-vs-rest
+false-positive and false-negative rates, pooled TP/FP/FN/TN counts, pooled
+confusion matrices, row-normalised confusion matrices, and the most common
+class confusions. It also reports pooled accuracy and macro F1.
+
+The default output is:
+
+`machine-learning/models/classwise_diversity_metrics.json`
+
+You can specify alternate paths:
+
+```bash
+python machine-learning/classwise_diversity_analysis.py --input path/to/dataset_diversity_metrics.json --output path/to/classwise_diversity_metrics.json
+```
+
+All metrics are derived from Experiment 006's synthetic evaluation results.
+They are not real-world event rates, physical sensor performance, kickback
+detection metrics, or safety evidence.
