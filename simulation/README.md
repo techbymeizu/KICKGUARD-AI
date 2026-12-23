@@ -595,3 +595,10 @@ All results remain limited to the abstract synthetic generator and the
 Random Forest impurity-ranking procedure. Feature selection frequency is not
 causal or physical importance and does not establish real sensor robustness,
 chainsaw behaviour, kickback detection, or safety performance.
+
+### Experiment 013 results
+
+The completed cross-seed feature-selection stability analysis is documented
+in [Experiment 013 — Cross-Seed Feature-Selection Stability](../docs/experiments/013-cross-seed-feature-selection-stability.md).
+It reports feature inclusion frequencies and pairwise Jaccard similarity
+across the 15 unique seed/training-diversity selector conditions.
