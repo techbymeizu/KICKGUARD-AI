@@ -530,3 +530,26 @@ behaviour, kickback detection, or safety performance.
 Experiment 011 results and interpretation are documented in
 [`docs/experiments/011-feature-selection-compact-model-design.md`](../docs/experiments/011-feature-selection-compact-model-design.md).
 
+## Experiment 012 — Feature selection stability analysis
+
+After completing Experiment 011, run:
+
+```bash
+python machine-learning/feature_selection_stability.py
+```
+
+Experiment 012 post-processes `machine-learning/models/feature_selection_metrics.json`. It compares the top-36-feature and full 42-feature models using paired results from identical seeds, training-diversity levels, and independent evaluation-variation conditions.
+
+It reports paired macro-F1 differences, compact-model wins/ties/losses, class-wise recall differences, results by seed and evaluation condition, and the frequency with which each feature is excluded by the top-36 selector. Exclusion frequencies count each unique seed/training-diversity selector once, not each repeated evaluation condition. No models are retrained and evaluation data is not used for feature selection.
+
+Default output: `machine-learning/models/feature_selection_stability_metrics.json`
+
+To compare another compact size:
+
+```bash
+python machine-learning/feature_selection_stability.py --compact-size 30 --full-size 42
+```
+
+A small average difference does not establish that one model is better. Inspect paired variability, class-wise changes, and condition-specific reversals. Feature exclusion frequency describes this synthetic training procedure only; it does not show that a feature is physically unnecessary.
+
+All results remain synthetic-only software analysis. They do not establish physical feature relevance, real sensor robustness, chainsaw behaviour, kickback detection, embedded-device performance, or safety effectiveness.
