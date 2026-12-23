@@ -480,3 +480,50 @@ performance.
 
 Experiment 010 results report:
 `docs/experiments/010-feature-redundancy-ablation.md`
+
+## Experiment 011 — Feature selection and compact model design
+
+Run:
+
+```bash
+python machine-learning/feature_selection_experiment.py
+```
+
+Experiment 011 compares Random Forest models trained with the top 6, 12, 18,
+24, 30, 36, and 42 features. For each seed and training-diversity level, a
+full 42-feature Random Forest is first fitted on the training data only.
+Its impurity-importance ranking selects the top K features, and a fresh model
+is trained for each feature count. Independent evaluation data is not used
+for feature selection.
+
+The default design uses the five Experiment 006 seeds, three training-diversity
+levels, and four evaluation-variation levels. It trains 105 models (15
+seed/training-diversity conditions × 7 feature counts) and performs 420
+independent evaluation runs.
+
+The output includes accuracy, macro F1, per-class recall, pooled confusion
+matrices, selected feature lists, serialized model size, and local prediction
+latency. Model size is measured using uncompressed in-memory joblib
+serialization. Prediction latency is measured on the host computer using
+full-batch predictions and reported per window. It is not an embedded-device
+benchmark or a real-time guarantee; timing depends on hardware, software
+versions, and system load.
+
+Results are written to:
+
+`machine-learning/models/feature_selection_metrics.json`
+
+You can change the feature counts and timing repeats:
+
+```bash
+python machine-learning/feature_selection_experiment.py --feature-sizes 6,12,24,42 --timing-repeats 5
+```
+
+Feature rankings are learned from training data only, separately for each
+seed and training-diversity level. Compare performance across all evaluation
+variation levels and all three classes, not only overall macro F1. The
+experiment remains limited to the abstract synthetic generator and selected
+Random Forest configuration. It does not establish physical feature
+relevance, real sensor robustness, embedded deployment suitability, chainsaw
+behaviour, kickback detection, or safety performance.
+
