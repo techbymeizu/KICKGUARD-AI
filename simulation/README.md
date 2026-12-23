@@ -83,6 +83,25 @@ The trained model and holdout metrics are written locally to:
 - `machine-learning/models/random_forest.joblib`
 - `machine-learning/models/random_forest_metrics.json`
 
+## Evaluate the saved model
+
+Run the evaluation script from the repository root:
+
+```bash
+python machine-learning/evaluate.py
+```
+
+It recreates the deterministic stratified holdout split used during training,
+evaluates the saved model on those test windows, and writes:
+
+- `machine-learning/models/evaluation_metrics.json`
+- `machine-learning/models/feature_importance.csv`
+
+The feature-importance file ranks the model's input features by their
+Random Forest importance scores. These scores describe the model's learned
+synthetic-data patterns; they do not establish physical or causal importance.
+
 These generated artifacts are local experiment outputs. Do not interpret
 synthetic holdout scores as real-world chainsaw detection performance or
-evidence of safety effectiveness.
+evidence of safety effectiveness. Reusing the same holdout is useful for
+reproducible reporting, but it is not an independent external validation.
