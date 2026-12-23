@@ -383,3 +383,47 @@ detection, or safety performance.
 Experiment 008 results and interpretation are documented in
 [`docs/experiments/008-synthetic-feature-level-investigation.md`](../docs/experiments/008-synthetic-feature-level-investigation.md).
 The latest recorded run uses five permutation repeats. This improves the repeatability of the permutation estimates within this synthetic setup, but does not validate the features physically or establish real-world performance.
+
+
+## Experiment 009 — Correlated feature-group permutation
+
+After completing Experiment 006, run:
+
+```bash
+python machine-learning/correlated_feature_groups.py --repeats 5
+```
+
+Experiment 009 recreates the deterministic datasets and Random Forest models
+used in Experiment 008. It computes individual-feature permutation scores
+using the Experiment 008 procedure, then measures grouped permutation
+importance for seven predefined groups:
+
+- Six per-channel magnitude bundles, each containing standard deviation,
+  minimum, maximum, RMS, range, and energy.
+- A focused `gyro_z_energy_range_rms` group containing the three features
+  that ranked first, second, and third in every condition in the latest
+  five-repeat Experiment 008 run.
+
+For a group permutation, all columns in that group receive the same row
+permutation. This preserves relationships among the group's features while
+breaking their alignment with the class labels. Group scores are compared
+with the individual scores of their member features. Group scores are not
+the sum of individual scores, and overlapping groups must not be added.
+
+The default run uses the five Experiment 006 seeds, three training-diversity
+levels, four independent evaluation-variation levels, and five permutation
+repeats. It trains 15 models and evaluates 60 seed/condition combinations.
+Results are written to:
+
+`machine-learning/models/correlated_feature_groups_metrics.json`
+
+You can adjust the repeat count from 1 to 10:
+
+```bash
+python machine-learning/correlated_feature_groups.py --repeats 3
+```
+
+The experiment investigates model dependence within the abstract synthetic
+generator only. It does not establish causal relationships, physical sensor
+relevance, real-world machinery behaviour, kickback detection, or safety
+performance.
