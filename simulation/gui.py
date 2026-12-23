@@ -262,8 +262,11 @@ class KickguardDemo:
                                  fg=WARNING if prediction == 2 else ACCENT)
             self.event_value.config(text="REVEALED AFTER PREDICTION",
                                     fg=WARNING)
-            # These are illustrative dashboard states only, not control outputs.
-            simulated_response = prediction == 2
+            # The AI prediction, hidden ground truth, simulated response, and
+            # evaluator outcome are deliberately separate values. This rule
+            # is a toy software scenario, not a physical safety model.
+            event_detected = prediction == 2
+            simulated_response = hidden_event and event_detected
             self.brake_value.config(
                 text="SIMULATED: APPLIED" if simulated_response else "IDLE",
                 fg=WARNING if simulated_response else TEXT
@@ -272,16 +275,18 @@ class KickguardDemo:
                 text="SIMULATED: CUT" if simulated_response else "ON",
                 fg=WARNING if simulated_response else TEXT
             )
-            if hidden_event:
-                self.outcome_value.config(text="INJURY (SIMULATED)",
-                                          fg=DANGER)
+            if not hidden_event:
+                self.outcome_value.config(text="PASS (NO EVENT)", fg=ACCENT)
+            elif event_detected:
+                self.outcome_value.config(text="PASS (SIMULATED RESPONSE)", fg=ACCENT)
             else:
-                self.outcome_value.config(text="PASS", fg=ACCENT)
+                self.outcome_value.config(text="INJURY (SIMULATED MISS)", fg=DANGER)
             self.score_value.config(text=str(self.trial_count))
             self.status.config(
                 text=(f"Trial {self.trial_count}: AI={prediction_name}; "
-                      f"evaluator={'event present' if hidden_event else 'no event'}; "
-                      "synthetic-only result.")
+                      f"ground truth={'event present' if hidden_event else 'no event'}; "
+                      f"simulated response={'activated' if simulated_response else 'not activated'}; "
+                      "toy evaluator rule; synthetic-only result.")
             )
         except (KeyError, ValueError, RuntimeError, TypeError) as exc:
             messagebox.showerror("Trial failed", str(exc))
