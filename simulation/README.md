@@ -260,3 +260,46 @@ False-positive and false-negative rates are calculated one-vs-rest from the
 synthetic confusion matrices; they are not real-world event rates or safety
 metrics. All findings remain limited to the configured abstract generator,
 overlap mechanism, model variants, and seeds.
+
+
+## Experiment 006 — Synthetic dataset diversity
+
+Run the training-diversity comparison from the repository root:
+
+```bash
+python machine-learning/dataset_diversity_experiment.py
+```
+
+Experiment 006 trains separate Random Forest models using three levels of
+class-independent, per-window synthetic variation (0%, 15%, and 30%). Each
+model is evaluated on a separately generated synthetic corpus at four
+variation levels (0%, 15%, 30%, and 45%). Five seeds are used by default.
+
+For each window and channel, the variation control applies:
+
+- A random gain uniformly sampled from `[1 - severity, 1 + severity]`.
+- A per-window channel offset with standard deviation `0.12 * severity`.
+- Per-sample additive noise with standard deviation `0.12 * severity`.
+
+The same variation mechanism is used to create training diversity and
+evaluation conditions, but independent random draws and a separate evaluation
+dataset are used. The model is trained once per seed/training-diversity level
+and then evaluated at each evaluation variation level.
+
+The default run trains 15 models and performs 60 independent evaluation runs.
+A console progress bar reports evaluation progress. Results are written to:
+
+`machine-learning/models/dataset_diversity_metrics.json`
+
+You can customise the run:
+
+```bash
+python machine-learning/dataset_diversity_experiment.py --seeds 11,42,73 --train-levels 0,0.15,0.3 --evaluation-levels 0,0.3,0.45
+```
+
+This experiment tests only whether exposure to broader class-independent
+variation in this synthetic generator changes performance on separately
+generated synthetic data. The severity values and transformations are
+arbitrary software controls, not physical sensor units, calibration
+procedures, measured machinery behaviour, or kickback simulations. Results
+do not establish real-world robustness, detection capability, or safety.
