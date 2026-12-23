@@ -436,3 +436,45 @@ second in all 12 training/evaluation conditions, with the gyro-Y magnitude
 bundle third. The focused gyro-Z trio had scores close to the full gyro-Z
 bundle. These are overlapping, synthetic-only measures of model dependence,
 not causal or physical evidence.
+
+## Experiment 010 — Feature redundancy and ablation analysis
+
+Run:
+
+```bash
+python machine-learning/feature_ablation_experiment.py
+```
+
+Experiment 010 extends Experiments 008 and 009 by retraining Random Forest
+models from scratch with selected feature groups removed. The full 42-feature
+model is compared with seven leave-one-group-out variants:
+
+- Six channel-specific magnitude bundles, each removing standard deviation,
+  minimum, maximum, RMS, range, and energy for one abstract channel.
+- A focused `gyro_z_energy_range_rms` ablation, removing those three features.
+
+The default design uses the five Experiment 006 seeds, three training-diversity
+levels, and four independent evaluation-variation levels. It trains 120 models
+(15 seed/training-diversity combinations × 8 feature variants) and performs
+480 independent evaluation runs. Every variant for a given seed and diversity
+condition uses the same generated training and evaluation datasets.
+
+Unlike permutation importance, this is a retraining-based ablation. It asks
+whether a model trained without a feature group can recover similar performance
+using the remaining features. A small performance drop may indicate that other
+features compensate; it does not prove intrinsic redundancy.
+
+Results are written to:
+
+`machine-learning/models/feature_ablation_metrics.json`
+
+The focused gyro-Z trio overlaps the full gyro-Z magnitude bundle. Each
+ablation is a separate comparison against the full model; the effects are not
+additive. Compare macro F1, accuracy, per-class recall, and confusion matrices
+across all evaluation conditions rather than relying on one aggregate score.
+
+All results remain limited to the abstract synthetic generator and chosen
+Random Forest configuration. They do not establish physical feature relevance,
+real sensor robustness, chainsaw behaviour, kickback detection, or safety
+performance.
+
