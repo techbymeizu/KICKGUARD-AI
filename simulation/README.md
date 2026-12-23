@@ -562,3 +562,36 @@ two ties, and 31 losses across 60 paired evaluations. This does not establish
 a consistent compact-model advantage. The full 42-feature model remains
 the reference; the 36-feature model remains a candidate for further
 synthetic investigation.
+
+## Experiment 013 — Cross-seed feature-selection stability
+
+After completing Experiment 011, run:
+
+```bash
+python machine-learning/cross_seed_feature_stability.py
+```
+
+Experiment 013 analyses the feature lists selected by Experiment 011. For
+each candidate model size, it calculates how frequently each feature appears
+across the 15 unique seed/training-diversity selector conditions. It also
+calculates pairwise Jaccard similarity between selected feature sets, both
+overall and separately by seed and training-diversity level.
+
+The script validates that the complete Experiment 011 evaluation grid is
+present and that a selector's chosen feature list remains identical across
+its evaluation-variation records. Each selector is counted once; repeated
+evaluation conditions do not inflate selection frequencies.
+
+Results are written to:
+
+`machine-learning/models/cross_seed_feature_stability_metrics.json`
+
+The analysis uses training-only feature rankings already stored by
+Experiment 011. It does not retrain models or use independent evaluation
+data to choose features. Jaccard similarity measures overlap between feature
+sets, not predictive performance.
+
+All results remain limited to the abstract synthetic generator and the
+Random Forest impurity-ranking procedure. Feature selection frequency is not
+causal or physical importance and does not establish real sensor robustness,
+chainsaw behaviour, kickback detection, or safety performance.
