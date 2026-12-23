@@ -106,7 +106,6 @@ synthetic holdout scores as real-world chainsaw detection performance or
 evidence of safety effectiveness. Reusing the same holdout is useful for
 reproducible reporting, but it is not an independent external validation.
 
-
 ## Experiment 002 — Synthetic distribution shift
 
 After training and evaluating the baseline, run the independent synthetic
@@ -137,3 +136,38 @@ Results are written to
 precision, recall, F1-score, and confusion matrices, not accuracy alone.
 This remains synthetic-only research and does not establish real-world
 sensor robustness or safety performance.
+
+## Experiment 003 — Synthetic feature normalisation
+
+Run the controlled preprocessing comparison from the repository root:
+
+```bash
+python machine-learning/normalisation_experiment.py
+```
+
+The script trains three separate Random Forest variants on the same generated
+training corpus and identical stratified 80/20 window-level split:
+
+1. `baseline`: original 42 features, without scaling.
+2. `standard_scaler`: StandardScaler fitted only on training windows.
+3. `per_window_channel_standardisation`: each synthetic window/channel is
+   independently mean-centred and divided by its own standard deviation
+   before feature extraction.
+
+All variants use the same model settings and are evaluated on the same clean
+holdout windows and the same independent synthetic evaluation windows. The
+independent evaluation includes the five distribution-shift conditions from
+Experiment 002. The original baseline model file is not overwritten.
+
+Outputs are written locally to:
+
+- `machine-learning/models/normalisation_metrics.json`
+- `machine-learning/models/normalisation_models.joblib`
+
+Per-window channel standardisation removes each channel's mean and scale. This
+may also remove information that distinguishes the abstract classes, so it is
+an experimental comparison rather than an assumed improvement. StandardScaler
+must be fitted on training data only to avoid test-data leakage.
+
+All results remain synthetic-only software research. They do not measure real
+sensor robustness, chainsaw behaviour, kickback detection, or safety.
