@@ -382,5 +382,4 @@ detection, or safety performance.
 
 Experiment 008 results and interpretation are documented in
 [`docs/experiments/008-synthetic-feature-level-investigation.md`](../docs/experiments/008-synthetic-feature-level-investigation.md).
-The recorded run used one permutation repeat, so feature rankings should be
-treated as preliminary rather than stable estimates.
+The latest recorded run uses five permutation repeats. This improves the repeatability of the permutation estimates within this synthetic setup, but does not validate the features physically or establish real-world performance.
