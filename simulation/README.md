@@ -478,3 +478,5 @@ Random Forest configuration. They do not establish physical feature relevance,
 real sensor robustness, chainsaw behaviour, kickback detection, or safety
 performance.
 
+Experiment 010 results report:
+`docs/experiments/010-feature-redundancy-ablation.md`
