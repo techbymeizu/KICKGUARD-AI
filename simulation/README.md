@@ -497,9 +497,9 @@ is trained for each feature count. Independent evaluation data is not used
 for feature selection.
 
 The default design uses the five Experiment 006 seeds, three training-diversity
-levels, and four evaluation-variation levels. It trains 105 models (15
-seed/training-diversity conditions × 7 feature counts) and performs 420
-independent evaluation runs.
+levels, and four evaluation-variation levels. It trains 120 Random Forests in total: 15 feature-ranking models (one per
+seed/training-diversity condition) plus 105 candidate models (15 conditions
+× 7 feature counts). It performs 420 independent evaluation runs.
 
 The output includes accuracy, macro F1, per-class recall, pooled confusion
 matrices, selected feature lists, serialized model size, and local prediction
