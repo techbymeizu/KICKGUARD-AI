@@ -326,7 +326,9 @@ def run_experiment(
                 "RandomForestClassifier(n_estimators=300, random_state=seed, "
                 "class_weight='balanced', n_jobs=-1)"
             ),
-            "models_trained": len(seeds) * len(train_levels) * len(feature_sizes),
+            "feature_ranking_models_trained": len(seeds) * len(train_levels),
+            "candidate_models_trained": len(seeds) * len(train_levels) * len(feature_sizes),
+            "models_trained": len(seeds) * len(train_levels) * (len(feature_sizes) + 1),
             "independent_evaluation_runs": len(records) * len(feature_sizes),
             "training_windows_per_class": 500,
             "evaluation_windows_per_class": 200,
