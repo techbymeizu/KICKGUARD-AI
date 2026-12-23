@@ -553,3 +553,12 @@ python machine-learning/feature_selection_stability.py --compact-size 30 --full-
 A small average difference does not establish that one model is better. Inspect paired variability, class-wise changes, and condition-specific reversals. Feature exclusion frequency describes this synthetic training procedure only; it does not show that a feature is physically unnecessary.
 
 All results remain synthetic-only software analysis. They do not establish physical feature relevance, real sensor robustness, chainsaw behaviour, kickback detection, embedded-device performance, or safety effectiveness.
+
+Experiment 012 results and interpretation are documented in
+[`docs/experiments/012-feature-selection-stability.md`](../docs/experiments/012-feature-selection-stability.md).
+The recorded comparison found only a +0.00044 mean paired macro-F1
+difference for the 36-feature model versus the full model, with 27 wins,
+two ties, and 31 losses across 60 paired evaluations. This does not establish
+a consistent compact-model advantage. The full 42-feature model remains
+the reference; the 36-feature model remains a candidate for further
+synthetic investigation.
