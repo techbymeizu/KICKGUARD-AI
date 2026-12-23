@@ -64,3 +64,25 @@ intentionally generating a different synthetic dataset.
 - Classes are abstract patterns, not real chainsaw operating states.
 - Features and model scores from this dataset cannot establish real-world safety performance.
 - Keep all work offline and independent of real chainsaw operation and safety systems.
+
+## Train a baseline model
+
+After generating, validating, and extracting features, run the baseline Random
+Forest trainer from the repository root:
+
+```bash
+python machine-learning/train.py
+```
+
+The trainer reads `datasets/synthetic/imu_features.csv`, uses one row per
+unique window, and creates a reproducible stratified 80/20 holdout split.
+It checks that window IDs do not overlap between the training and test sets.
+
+The trained model and holdout metrics are written locally to:
+
+- `machine-learning/models/random_forest.joblib`
+- `machine-learning/models/random_forest_metrics.json`
+
+These generated artifacts are local experiment outputs. Do not interpret
+synthetic holdout scores as real-world chainsaw detection performance or
+evidence of safety effectiveness.
