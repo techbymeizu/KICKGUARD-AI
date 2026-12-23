@@ -645,3 +645,16 @@ This GUI is an offline software demonstration only. It is not a chainsaw
 simulator, kickback detector, injury predictor, certified safety system, or
 evidence of safety effectiveness. Do not connect it to real machinery or
 modify, bypass, or replace manufacturer safety mechanisms.
+
+
+### Blind-event GUI outcome logic correction
+
+The GUI keeps four concepts separate: hidden synthetic event ground truth,
+the classifier prediction, the illustrative simulated response, and the
+toy evaluator outcome. A no-event trial displays `PASS (NO EVENT)`. An
+event trial displays `PASS (SIMULATED RESPONSE)` only when the classifier
+predicts the anomalous class; otherwise it displays
+`INJURY (SIMULATED MISS)`. The illustrative brake/power indicators activate
+only for an event trial that the classifier flags. This deliberately simple
+rule is for debugging the blind-test software flow only; it is not a model
+of real injury, brake timing, or safety effectiveness.
