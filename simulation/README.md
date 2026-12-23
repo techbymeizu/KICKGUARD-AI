@@ -427,3 +427,12 @@ The experiment investigates model dependence within the abstract synthetic
 generator only. It does not establish causal relationships, physical sensor
 relevance, real-world machinery behaviour, kickback detection, or safety
 performance.
+
+
+Experiment 009 results and interpretation are documented in
+[`docs/experiments/009-correlated-feature-group-permutation.md`](../docs/experiments/009-correlated-feature-group-permutation.md).
+The recorded five-repeat run found the two gyro-Z groups ranked first and
+second in all 12 training/evaluation conditions, with the gyro-Y magnitude
+bundle third. The focused gyro-Z trio had scores close to the full gyro-Z
+bundle. These are overlapping, synthetic-only measures of model dependence,
+not causal or physical evidence.
