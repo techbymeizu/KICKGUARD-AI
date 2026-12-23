@@ -102,16 +102,23 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def apply_window_diversity(samples: pd.DataFrame, severity: float, seed: int) -> pd.DataFrame:
-    from importlib.util import spec_from_file_location, module_from_spec
+_DIVERSITY_FUNCTION = None
 
-    module_path = ROOT / "machine-learning" / "dataset_diversity_experiment.py"
-    spec = spec_from_file_location("kickguard_experiment_006", module_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError("Could not load Experiment 006 variation function.")
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.apply_window_diversity(samples, severity, seed)
+
+def apply_window_diversity(samples: pd.DataFrame, severity: float, seed: int) -> pd.DataFrame:
+    """Apply Experiment 006 variation, importing its implementation only once."""
+    global _DIVERSITY_FUNCTION
+    if _DIVERSITY_FUNCTION is None:
+        from importlib.util import module_from_spec, spec_from_file_location
+
+        module_path = ROOT / "machine-learning" / "dataset_diversity_experiment.py"
+        spec = spec_from_file_location("kickguard_experiment_006", module_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError("Could not load Experiment 006 variation function.")
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _DIVERSITY_FUNCTION = module.apply_window_diversity
+    return _DIVERSITY_FUNCTION(samples, severity, seed)
 
 
 def class_recall_values(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
@@ -136,13 +143,18 @@ def permutation_analysis(
         name: {"accuracy": [], "macro_f1": [], "class_recall": [[], [], []]}
         for name in feature_names
     }
-    values = X.to_numpy(dtype=float)
+    values = X.to_numpy(dtype=float, copy=True)
+    # Reuse one DataFrame instead of rebuilding all 42 columns for every
+    # permutation. Only the active feature column changes between predictions.
+    permuted_frame = X.copy()
 
     for feature_index, feature_name in enumerate(feature_names):
+        original_column = values[:, feature_index]
         for _ in range(repeats):
-            permuted = values.copy()
-            permuted[:, feature_index] = permuted[rng.permutation(len(permuted)), feature_index]
-            prediction = model.predict(pd.DataFrame(permuted, columns=feature_names))
+            permuted_frame[feature_name] = original_column[
+                rng.permutation(len(original_column))
+            ]
+            prediction = model.predict(permuted_frame)
             drops[feature_name]["accuracy"].append(
                 float(baseline_accuracy - accuracy_score(y, prediction))
             )
@@ -230,6 +242,22 @@ def run_analysis(
         eval_seed = seed + 200_003
         raw_eval = generate_dataset(windows_per_class=200, seed=eval_seed)
 
+        # Evaluation data depends on seed and evaluation severity, not on the
+        # training-diversity level. Build each feature matrix once and reuse it
+        # for all three models instead of repeating the same expensive work.
+        eval_feature_cache = {}
+        for eval_index, eval_level in enumerate(eval_levels):
+            varied_eval = apply_window_diversity(
+                raw_eval,
+                eval_level,
+                eval_seed + 40_009 + eval_index * 1_013,
+            )
+            eval_features = build_features(varied_eval)
+            eval_feature_cache[eval_level] = (
+                eval_features[feature_names].astype(float),
+                eval_features["label"].to_numpy(dtype=int),
+            )
+
         for train_index, train_level in enumerate(train_levels):
             varied_train = apply_window_diversity(
                 raw_train, train_level, seed + 30_011 + train_index * 1_009
@@ -267,14 +295,7 @@ def run_analysis(
             })
 
             for eval_index, eval_level in enumerate(eval_levels):
-                varied_eval = apply_window_diversity(
-                    raw_eval,
-                    eval_level,
-                    eval_seed + 40_009 + eval_index * 1_013,
-                )
-                eval_features = build_features(varied_eval)
-                X = eval_features[feature_names].astype(float)
-                y = eval_features["label"].to_numpy(dtype=int)
+                X, y = eval_feature_cache[eval_level]
                 permutation = permutation_analysis(
                     model,
                     X,
