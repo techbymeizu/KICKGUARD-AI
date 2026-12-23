@@ -1,4 +1,4 @@
-# Synthetic IMU generator
+# Synthetic IMU simulation
 
 This module creates an abstract, reproducible six-channel dataset for offline
 software experiments. It is not based on measured chainsaw data and must not be
@@ -26,6 +26,33 @@ Default output contains 500 windows per class, with 200 samples per window
 (100 Hz over 2 seconds). The CSV stores six abstract sensor channels, sample
 indices, timestamps, numeric labels, and class names.
 
+## Validate the dataset
+
+```bash
+python simulation/dataset_validator.py
+```
+
+## Extract statistical features
+
+```bash
+python simulation/feature_extractor.py
+```
+
+The extractor reads the sample-level CSV and writes:
+
+`datasets/synthetic/imu_features.csv`
+
+It creates one row per window and seven statistics for each of the six sensor
+channels: mean, population standard deviation, minimum, maximum, RMS, range,
+and mean squared amplitude (energy). The output therefore contains 42 feature
+columns, plus the window ID and class labels.
+
+You can choose a different input or output path:
+
+```bash
+python simulation/feature_extractor.py path/to/input.csv --output path/to/features.csv
+```
+
 ## Reproducibility
 
 The default random seed is configured in `config.py`. Change it only when
@@ -35,5 +62,5 @@ intentionally generating a different synthetic dataset.
 
 - Channel values are arbitrary synthetic amplitudes, not calibrated physical units.
 - Classes are abstract patterns, not real chainsaw operating states.
-- Strong results on this dataset say nothing about real-world safety performance.
+- Features and model scores from this dataset cannot establish real-world safety performance.
 - Keep all work offline and independent of real chainsaw operation and safety systems.
