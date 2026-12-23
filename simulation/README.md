@@ -336,3 +336,46 @@ python machine-learning/classwise_diversity_analysis.py --input path/to/dataset_
 All metrics are derived from Experiment 006's synthetic evaluation results.
 They are not real-world event rates, physical sensor performance, kickback
 detection metrics, or safety evidence.
+
+## Experiment 008 — Feature-level investigation
+
+After completing Experiment 006, run:
+
+```bash
+python machine-learning/feature_investigation.py
+```
+
+Experiment 008 verifies that the Experiment 006 results file contains the
+complete seed/training-diversity/evaluation-variation grid, then recreates
+the same synthetic datasets and Random Forest training setup. It does not
+modify the saved baseline model or the Experiment 006 results.
+
+It investigates the 42 statistical features in two ways:
+
+1. Random Forest impurity importance, averaged across the five trained
+   models at each training-diversity level.
+2. Permutation importance on each independent synthetic evaluation set.
+   One feature is shuffled at a time; the resulting decrease in accuracy,
+   macro F1, and each class's recall is recorded and aggregated across seeds.
+
+The default run trains 15 models and performs 60 evaluation runs. One
+permutation repeat is used by default. You can request more repeats (up to
+10) for a more stable but slower analysis:
+
+```bash
+python machine-learning/feature_investigation.py --repeats 3
+```
+
+Input and output:
+
+- Input: `machine-learning/models/dataset_diversity_metrics.json`
+- Output: `machine-learning/models/feature_investigation_metrics.json`
+
+Impurity importance can be biased toward some feature types, while correlated
+features can share or mask importance. Permutation importance measures
+dependence of this fitted model on a feature under this particular synthetic
+evaluation distribution; it is not causal evidence. Negative permutation
+scores are possible. All results remain limited to the abstract synthetic
+generator and software variation settings. They do not establish physical
+feature relevance, real sensor robustness, chainsaw behaviour, kickback
+detection, or safety performance.
