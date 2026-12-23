@@ -602,3 +602,46 @@ The completed cross-seed feature-selection stability analysis is documented
 in [Experiment 013 — Cross-Seed Feature-Selection Stability](../docs/experiments/013-cross-seed-feature-selection-stability.md).
 It reports feature inclusion frequencies and pairwise Jaccard similarity
 across the 15 unique seed/training-diversity selector conditions.
+
+
+## Offline animated blind-event GUI
+
+Launch the desktop demonstration from the repository root:
+
+```bash
+python simulation/gui.py
+```
+
+The GUI uses Tkinter, the existing abstract synthetic signal generator, the
+feature extractor, and the locally trained Random Forest bundle at
+`machine-learning/models/random_forest.joblib`. If the model bundle is
+missing, first generate and extract the synthetic dataset, then train the
+baseline model:
+
+```bash
+python simulation/sensor_generator.py
+python simulation/feature_extractor.py
+python machine-learning/train.py
+python simulation/gui.py
+```
+
+The animated stage is a stylised illustration of a sensor unit and tree model.
+It is not a realistic chainsaw animation and does not model tree felling,
+kickback mechanics, physical injury, or machine controls.
+
+Use **RUN PASS TRIAL** to generate a normal or repetitive-vibration synthetic
+window, or **INJECT HIDDEN EVENT** to generate the existing abstract anomaly
+class. The event ground-truth flag stays in the GUI/evaluator scope and is
+never included in the feature frame sent to the classifier. The classifier
+receives only the 42 generated statistical features. The evaluator reveals
+PASS or INJURY (SIMULATED) after the prediction.
+
+The brake and power indicators are illustrative dashboard states derived
+from the classifier prediction only. They are not control outputs and do not
+connect to hardware. INJURY is a synthetic outcome label, not a medical
+assessment. The hidden anomaly is not a real kickback signature.
+
+This GUI is an offline software demonstration only. It is not a chainsaw
+simulator, kickback detector, injury predictor, certified safety system, or
+evidence of safety effectiveness. Do not connect it to real machinery or
+modify, bypass, or replace manufacturer safety mechanisms.
