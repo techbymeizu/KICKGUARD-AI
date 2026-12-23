@@ -171,3 +171,52 @@ must be fitted on training data only to avoid test-data leakage.
 
 All results remain synthetic-only software research. They do not measure real
 sensor robustness, chainsaw behaviour, kickback detection, or safety.
+
+
+## Experiment 004 — Synthetic class overlap and repeatability
+
+Run the multi-seed class-overlap comparison from the repository root:
+
+```bash
+python machine-learning/class_overlap_experiment.py
+```
+
+The experiment compares two preprocessing variants:
+
+1. `baseline`: original 42 statistical features without scaling.
+2. `per_window_channel_standardisation`: each synthetic window/channel is
+   independently mean-centred and divided by its own standard deviation
+   before feature extraction.
+
+The default run uses five random seeds (`11, 42, 73, 104, 2027`) and five
+synthetic overlap levels (`0.0, 0.25, 0.5, 0.75, 0.9`). It uses 500 training
+windows per class and a separate evaluation corpus of 200 windows per class.
+Each seed/overlap combination receives its own stratified 80/20 window-level
+holdout split and independent evaluation dataset.
+
+Overlap is an abstract software control. Each generated window is blended
+with a class-independent Gaussian reference:
+
+`(1 - overlap) * generated_signal + overlap * neutral_noise`
+
+At overlap 0 the generated signal is unchanged; at overlap 1 the
+class-dependent generated signal is fully replaced. This is not a physical
+measurement, sensor fault model, or machinery simulation.
+
+The script prints a console progress bar and reports mean independent
+accuracy and standard deviation across seeds for each overlap level. The
+complete per-run metrics, class-wise reports, confusion matrices, and
+aggregate summaries are written to:
+
+`machine-learning/models/class_overlap_metrics.json`
+
+The default run performs 25 seed/overlap combinations and trains two
+classifiers for each combination. You can customise the run, for example:
+
+```bash
+python machine-learning/class_overlap_experiment.py --seeds 11,42,73 --overlap-levels 0,0.5,0.9
+```
+
+Results are synthetic-only and describe only this chosen overlap construction,
+seed set, and model configuration. They do not establish real-world sensor
+robustness, chainsaw behaviour, kickback detection, or safety performance.
