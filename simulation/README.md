@@ -527,3 +527,6 @@ Random Forest configuration. It does not establish physical feature
 relevance, real sensor robustness, embedded deployment suitability, chainsaw
 behaviour, kickback detection, or safety performance.
 
+Experiment 011 results and interpretation are documented in
+[`docs/experiments/011-feature-selection-compact-model-design.md`](../docs/experiments/011-feature-selection-compact-model-design.md).
+
