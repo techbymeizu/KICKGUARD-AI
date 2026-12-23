@@ -105,3 +105,35 @@ These generated artifacts are local experiment outputs. Do not interpret
 synthetic holdout scores as real-world chainsaw detection performance or
 evidence of safety effectiveness. Reusing the same holdout is useful for
 reproducible reporting, but it is not an independent external validation.
+
+
+## Experiment 002 — Synthetic distribution shift
+
+After training and evaluating the baseline, run the independent synthetic
+stress-test script:
+
+```bash
+python machine-learning/robustness.py
+```
+
+This creates a fresh synthetic evaluation dataset using a different random
+seed (default 2027), with 300 windows per class. It evaluates the saved model
+without retraining or modifying it under five conditions:
+
+- `independent_clean`: independently generated data using the original generator settings.
+- `gain_1_5`: all six abstract channels multiplied by 1.5.
+- `added_noise_0_10`: additional zero-mean synthetic noise.
+- `channel_offset_std_0_10`: a fixed random offset per channel.
+- `combined_perturbation`: gain, noise, and channel offsets together.
+
+The perturbations use arbitrary synthetic channel units, not calibrated
+physical units. They are applied uniformly across classes and are intended
+only to probe software behaviour under controlled distribution changes.
+They are not physical sensor calibration, measured machinery behaviour, or
+kickback simulations.
+
+Results are written to
+`machine-learning/models/robustness_metrics.json`. Compare per-class
+precision, recall, F1-score, and confusion matrices, not accuracy alone.
+This remains synthetic-only research and does not establish real-world
+sensor robustness or safety performance.
