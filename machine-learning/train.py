@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
@@ -58,7 +59,7 @@ def train_model(
     y = pd.to_numeric(data["label"], errors="coerce")
     if X.isna().any().any() or y.isna().any():
         raise ValueError("Features or labels contain missing/non-numeric values.")
-    if not X.map(lambda column: column.map(lambda value: abs(value) != float("inf"))).all().all():
+    if not np.isfinite(X.to_numpy(dtype=float)).all():
         raise ValueError("Features contain infinite values.")
 
     class_names_by_label = (
