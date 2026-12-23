@@ -20,6 +20,8 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DEFAULT_MODEL = ROOT / "machine-learning" / "models" / "random_forest.joblib"
 DEFAULT_OUTPUT = ROOT / "machine-learning" / "models" / "robustness_metrics.json"
 SENSOR_COLUMNS = [
