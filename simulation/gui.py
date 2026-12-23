@@ -18,6 +18,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 import joblib
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -200,6 +201,11 @@ class KickguardDemo:
                       fill="#319269", outline="")
         c.create_text(tx, ground + 16, text="TREE MODEL", fill="#9ab4a7",
                       font=("Segoe UI", 8, "bold"))
+        # A soft scanning band gives the tree a visible animation cue; it is
+        # purely decorative and does not depict a blade or cutting mechanism.
+        scan_y = ground - 92 + (self.animation_step % 48)
+        c.create_line(tx - 30, scan_y, tx + 30, scan_y,
+                      fill="#63d9bd", width=3, stipple="gray50")
         # Abstract sensor unit, drawn as a rounded block and signal indicator.
         x = int(width * 0.24) + (self.animation_step % 70)
         y = ground - 65
@@ -240,7 +246,7 @@ class KickguardDemo:
             hidden_label = 2 if hidden_event else random.choice([0, 1])
             seed = random.randint(1, 2_000_000_000)
             raw_window = generate_window(hidden_label, self.trial_count, 
-                                         __import__("numpy").random.default_rng(seed))
+                                         np.random.default_rng(seed))
             feature_row = extract_window_features(raw_window)
             # Do not include window_id, label, class_name, or hidden_event.
             model_input = pd.DataFrame(
